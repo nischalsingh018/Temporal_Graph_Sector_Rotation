@@ -1,4 +1,4 @@
-# TGSRN — Temporal Graph Sector Rotation Network
+﻿# TGSRN - Temporal Graph Sector Rotation Network
 
 ## Quantitative Research Project
 
@@ -19,28 +19,59 @@ The project combines:
 - robustness analysis
 - risk analytics
 
-> **Important:** The reported performance figures are historical backtest
-> results and do not guarantee future investment performance.
+---
+
+## Key Results
+
+| Metric | Result |
+|---|---:|
+| Test period | 2024-12-16 to 2026-07-13 |
+| Initial capital | INR 100,000 |
+| Final capital | INR 120,882.75 |
+| Total return | **20.88%** |
+| CAGR | **12.97%** |
+| Annualized volatility | 8.10% |
+| Sharpe ratio | **1.574** |
+| Sortino ratio | **2.906** |
+| Maximum drawdown | **-4.81%** |
+| Calmar ratio | 2.696 |
+| Win rate | **57.14%** |
+| Backtest periods | 77 |
+
+### Benchmark comparison
+
+| Strategy | Total Return |
+|---|---:|
+| **TGSRN** | **20.88%** |
+| Trend / Price vs MA200 | 4.11% |
+| Momentum 20D | -2.52% |
+| Relative Strength 20D | -7.13% |
+
+TGSRN exceeded the best simple benchmark tested by:
+
+**16.77 percentage points**
+
+> Historical backtest results do not guarantee future investment performance.
 
 ---
 
-## Research Objective
+# Research Objective
 
-The objective is to determine whether a temporal graph representation of
-Indian equity sectors can improve cross-sectional sector selection over
-simple technical-ranking approaches.
+The objective is to determine whether a temporal graph representation
+of Indian equity sectors can improve cross-sectional sector selection
+over simple technical-ranking approaches.
 
 The model forecasts sector returns over a:
 
 **5-trading-day prediction horizon**
 
-The forecasts are then ranked across the nine sectors.
+Forecasts are ranked across the nine sectors.
 
-The final strategy selects:
+The final systematic strategy selects:
 
 **Top 3 predicted sectors**
 
-with equal portfolio weights and a:
+using equal portfolio weights and a:
 
 **5-trading-day rebalance frequency.**
 
@@ -71,26 +102,26 @@ The model-ready dataset contains:
 | Source observations | 23,643 |
 | Temporal samples | 2,562 |
 | Sector nodes | 9 |
-| Features / sector | 19 |
+| Features per sector | 19 |
 | Prediction horizon | 5 trading days |
 
 ## Chronological split
 
 ### Training
 
-2016-01-21 → 2023-05-22
+2016-01-21 to 2023-05-22
 
 **1,793 samples**
 
 ### Validation
 
-2023-05-23 → 2024-12-13
+2023-05-23 to 2024-12-13
 
 **384 samples**
 
 ### Test
 
-2024-12-16 → 2026-07-13
+2024-12-16 to 2026-07-13
 
 **385 samples**
 
@@ -102,23 +133,21 @@ The temporal leakage check passed.
 
 The model uses 19 sector-level market features.
 
-Major feature groups include:
-
-### Momentum
+## Momentum
 
 - 5-day momentum
 - 20-day momentum
 - 60-day momentum
 - 120-day momentum
 
-### Relative Strength
+## Relative Strength
 
 - 5-day relative strength
 - 20-day relative strength
 - 60-day relative strength
 - broader relative-strength measure
 
-### Trend
+## Trend
 
 - price vs MA20
 - price vs MA50
@@ -127,7 +156,7 @@ Major feature groups include:
 - MA50 vs MA200
 - 20-day trend slope
 
-### Risk
+## Risk
 
 - 5-day volatility
 - 20-day volatility
@@ -135,20 +164,49 @@ Major feature groups include:
 - downside volatility
 
 ---
-
 # Dynamic Graph Representation
 
 Each sector is represented as a graph node.
 
 Edges represent relationships between sector return series.
 
-Therefore, the market is represented as a sequence of graphs rather than
-as independent sector time series.
+The market is therefore represented as a sequence of dynamic graphs
+rather than as independent sector time series.
 
-The final graph tensor has:
+Final graph tensor:
 
 ```text
-Samples:     2,562
-Nodes:       9
-Graph size:  9 × 9
+Samples:       2,562
+Nodes:         9
+Graph size:    9 x 9
+Features:      19
+---
 
+# Research Visualizations
+
+The repository includes the main research figures generated from the
+out-of-sample backtest and robustness analysis.
+
+### Equity Curve
+
+![TGSRN Equity Curve](reports/figures/01_tgsrn_equity_curve.png)
+
+### Drawdown
+
+![TGSRN Drawdown](reports/figures/02_tgsrn_drawdown.png)
+
+### TGSRN vs Benchmarks
+
+![TGSRN vs Benchmarks](reports/figures/03_tgsrn_vs_benchmarks.png)
+
+### Annual Performance
+
+![TGSRN Annual Performance](reports/figures/04_tgsrn_annual_performance.png)
+
+### Sector Contribution
+
+![Sector Contribution](reports/figures/05_sector_contribution.png)
+
+### Top-K Robustness
+
+![Top-K Robustness](reports/figures/07_topk_robustness.png)
