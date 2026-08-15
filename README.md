@@ -1,5 +1,51 @@
-﻿# TGSRN - Temporal Graph Sector Rotation Network
+# TGSRN - Temporal Graph Sector Rotation Network
+## Live Demo
 
+🚀 **Interactive Dashboard:**
+https://temporalgraphsectorrotation-nsg.streamlit.app/
+
+📦 **GitHub Repository:**
+https://github.com/nischalsingh018/Temporal_Graph_Sector_Rotation
+
+📄 **Research Report:**
+`reports/TGSRN_Final_Research_Report.pdf`
+
+---
+
+## Project Highlights
+
+TGSRN is an end-to-end quantitative research project that combines
+temporal modeling, dynamic sector relationships, graph-based neural
+modeling, cross-sectional ranking, systematic portfolio construction,
+out-of-sample backtesting, benchmark comparison, and robustness analysis.
+
+### Key Backtest Results
+
+| Metric | TGSRN |
+|---|---:|
+| Test Period | 2024-12-16 to 2026-07-13 |
+| Initial Capital | INR 100,000 |
+| Final Capital | INR 120,882.75 |
+| Total Return | **20.88%** |
+| CAGR | **12.97%** |
+| Annualized Volatility | 8.10% |
+| Sharpe Ratio | **1.574** |
+| Sortino Ratio | **2.906** |
+| Maximum Drawdown | **-4.81%** |
+| Calmar Ratio | 2.696 |
+| Win Rate | **57.14%** |
+
+### Benchmark Result
+
+TGSRN achieved a **20.88%** total return during the out-of-sample
+test period.
+
+The best simple benchmark tested, Trend / Price vs MA200, returned
+**4.11%**.
+
+**TGSRN excess return: +16.77 percentage points.**
+
+> Historical backtest results do not guarantee future investment performance.
 ## Quantitative Research Project
 
 TGSRN is a graph-based quantitative research framework for forecasting
