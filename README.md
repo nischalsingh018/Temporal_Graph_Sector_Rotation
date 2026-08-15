@@ -1,4 +1,4 @@
-# TGSRN - Temporal Graph Sector Rotation Network
+﻿# TGSRN - Temporal Graph Sector Rotation Network
 ## Live Demo
 
 🚀 **Interactive Dashboard:**
@@ -11,7 +11,46 @@ https://github.com/nischalsingh018/Temporal_Graph_Sector_Rotation
 `reports/TGSRN_Final_Research_Report.pdf`
 
 ---
+---
 
+## System Architecture
+
+TGSRN follows an end-to-end quantitative research pipeline:
+
+```mermaid
+flowchart TD
+
+    A[Indian Equity Sector Market Data]
+    B[Data Validation & Cleaning]
+    C[Feature Engineering<br/>19 Features / Sector]
+    D[Dynamic Sector Graph<br/>9 Nodes x 9 Nodes]
+    E[Temporal Graph Model]
+    F[5-Day Sector Return Forecast]
+    G[Cross-Sectional Ranking]
+    H[Top-3 Sector Selection]
+    I[Equal-Weight Portfolio]
+    J[5-Day Rebalance]
+    K[Out-of-Sample Backtest]
+    L[Benchmark Comparison]
+    M[Robustness & Risk Analysis]
+    N[Streamlit Research Dashboard]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    K --> M
+    L --> N
+    M --> N
+
+```
 ## Project Highlights
 
 TGSRN is an end-to-end quantitative research project that combines
